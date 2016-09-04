@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Magnetic Button</title>
+  <style>
+    body { background: #f0f2f5; height: 100vh; margin: 0; display: flex; justify-content: center; align-items: center; }
+    .btn { padding: 15px 40px; background: #e74c3c; color: white; border-radius: 50px; cursor: pointer; transition: 0.3s; }
+  </style>
+</head>
+<body>
+  <button class="btn" onmousemove="magnetize(event)" onmouseleave="reset(event)">Hover Me</button>
+  <script>
+    function magnetize(e) {
+      const btn = e.target;
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+    }
+    function reset(e) { e.target.style.transform = 'translate(0,0)'; }
+  </script>
+</body>
+</html>
